@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Language Courses</title>
+    <style>
+        :root {
+            --primary-blue: #4A90E2;
+            --dark-blue: #1A3D63;
+            --bg-light: #F6FAFD;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            background-color: var(--bg-light);
+            display: flex;
+            justify-content: center;
+        }
+
+        .mobile-frame {
+            width: 100%;
+            max-width: 400px;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Шапка сайту */
+        header {
+            background-color: var(--dark-blue);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo { font-weight: bold; font-size: 14px; }
+        nav { font-size: 10px; display: flex; gap: 10px; }
+
+        /* Головний блок */
+        .hero {
+            padding: 30px 20px;
+            text-align: left;
+        }
+
+        h1 {
+            color: var(--dark-blue);
+            font-size: 28px;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .btn-main {
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Секція курсів (прапори) */
+        .section-title {
+            padding: 0 20px;
+            color: var(--dark-blue);
+            font-size: 18px;
+        }
+
+        .lang-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            padding: 15px 20px;
+        }
+
+        .lang-card {
+            padding: 15px 5px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+        }
+
+        .lang-en { background: white; color: var(--dark-blue); border: 1px solid #eee; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .lang-de { background: var(--primary-blue); }
+        .lang-es { background: var(--dark-blue); }
+
+        .flag { font-size: 24px; display: block; margin-bottom: 5px; }
+
+        /* Блоки переваг */
+        .features {
+            padding: 20px;
+        }
+
+        .feature-item {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .icon-circle {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-blue);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .feature-text h4 { margin: 0; font-size: 14px; color: var(--dark-blue); }
+        .feature-text p { margin: 2px 0 0; font-size: 10px; color: #888; }
+
+        /* Картки вибору (інші сторінки) */
+        .page-content {
+            padding: 20px;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .hidden { display: none; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .back-link {
+            color: var(--primary-blue);
+            cursor: pointer;
+            font-size: 12px;
+            display: block;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="mobile-frame">
+    <header>
+        <div class="logo">Language Courses</div>
+        <nav>
+            <span>Головна</span>
+            <span>Про нас</span>
+            <span>Контакти</span>
+        </nav>
+    </header>
+
+    <div id="home">
+        <div class="hero">
+            <h1>Вивчайте іноземні<br>мови з нами</h1>
+            <p>Записуйтеся на мовні курси: англійська, німецька, іспанська та інші мови.</p>
+            <button class="btn-main" onclick="showPage('goal')">Записатись</button>
+        </div>
+
+        <h3 class="section-title">Наші курси</h3>
+        <div class="lang-grid">
+            <div class="lang-card lang-en">
+                <span class="flag">🇬🇧</span> Англійська
+            </div>
+            <div class="lang-card lang-de" onclick="showPage('goal')">
+                <span class="flag">🇩🇪</span> Німецька
+            </div>
+            <div class="lang-card lang-es">
+                <span class="flag">🇪🇸</span> Іспанська
+            </div>
+        </div>
+
+        <h3 class="section-title">Чому обирають нас?</h3>
+        <div class="features">
+            <div class="feature-item">
+                <div class="icon-circle">★</div>
+                <div class="feature-text">
+                    <h4>Тільки новітні методи</h4>
+                    <p>Ми використовуємо сучасні підходи до навчання для швидкого результату.</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="icon-circle">👤</div>
+                <div class="feature-text">
+                    <h4>Кращі викладачі</h4>
+                    <p>Наші репетитори мають понад 5 років досвіду викладання.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="goal" class="page-content hidden">
+        <span class="back-link" onclick="showPage('home')">← Назад до головної</span>
+        <h2>Яка ваша мета?</h2>
+        <div class="feature-item" onclick="showPage('package')" style="cursor:pointer">
+            <div class="icon-circle">🎯</div>
+            <div class="feature-text"><h4>Підготовка до ЗНО</h4></div>
+        </div>
+        <div class="feature-item" onclick="showPage('package')" style="cursor:pointer">
+            <div class="icon-circle">💬</div>
+            <div class="feature-text"><h4>Розмовна мова</h4></div>
+        </div>
+    </div>
+
+    <div id="package" class="page-content hidden">
+        <span class="back-link" onclick="showPage('goal')">← Назад</span>
+        <h2>Оберіть пакет</h2>
+        <div class="feature-item" onclick="showPage('teacher')" style="cursor:pointer; border: 2px solid var(--primary-blue);">
+            <div class="icon-circle">✓</div>
+            <div class="feature-text">
+                <h4>Звичайний пакет</h4>
+                <p>8 занять, групові уроки</p>
+            </div>
+        </div>
+        <div class="feature-item" onclick="showPage('teacher')" style="cursor:pointer">
+            <div class="icon-circle">💎</div>
+            <div class="feature-text">
+                <h4>Преміум пакет</h4>
+                <p>12 занять, індивідуально</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="teacher" class="page-content hidden">
+        <span class="back-link" onclick="showPage('package')">← Назад</span>
+        <h2>Ваш викладач</h2>
+        <div class="feature-item" onclick="alert('Вітаємо! Ви записані до Олени.')">
+            <div class="icon-circle">👩</div>
+            <div class="feature-text"><h4>Олена Іванова</h4><p>5 років досвіду</p></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function showPage(pageId) {
+        // Ховаємо всі головні блоки
+        document.getElementById('home').classList.add('hidden');
+        document.querySelectorAll('.page-content').forEach(p => p.classList.add('hidden'));
+        
+        // Показуємо потрібний
+        if(pageId === 'home') {
+            document.getElementById('home').classList.remove('hidden');
+        } else {
+            document.getElementById(pageId).classList.remove('hidden');
+        }
+        window.scrollTo(0,0);
+    }
+</script>
+
+</body>
+</html>
